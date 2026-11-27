@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tambah Pemasukan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron&family=Press+Start+2P&family=Roboto+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="syle.css">
+</head>
+<body>
+  <header>
+    <h1>➕ Tambah Pemasukan</h1>
+    <nav>
+      <a href="index.html">🏠 Beranda</a>
+      <a href="pengeluaran.html">➖ Pengeluaran</a>
+      <a href="riwayat.html">📅 Riwayat</a>
+      <a href="alarm.html">⏰ Alarm</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <label>Tanggal: <input type="date" id="tanggal"></label>
+    <label>Jumlah (Rp): <input type="number" id="jumlah"></label>
+    <label>Keterangan: <input type="text" id="keterangan"></label>
+    <button onclick="simpanData('pemasukan')">💾 Simpan</button>
+  </div>
+
+  <div id="fireSlash" class="slash-fire" style="display: none;">
+    <span class="slash-text">🔥 Data berhasil disimpan! 🔥</span>
+  </div>
+  <script src="storage.js"></script>
+  </div>
+  <script>
+    window.onload = function () {
+      if (typeof jalankanCountdown === "function") {
+        jalankanCountdown();
+      }
+    };
+  </script>
+  <div id="alarmPopUp" class="alarm-popup" style="display:none;">
+    <p id="alarmMessage">🔔 Alarm Aktif!</p>
+    <button onclick="stopAlarm()">❌ Matikan Alarm</button>
+  </div>
+  
+  <audio id="alarmSound" preload="auto" loop></audio>
+  
+  <script src="alarm.js"></script>
+  <script>
+    window.onload = function () {
+      if (typeof jalankanCountdown === "function") {
+        jalankanCountdown();
+      }
+    };
+  </script>
+</body>
+</html>

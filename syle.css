@@ -1,0 +1,247 @@
+:root {
+  --bg-color: #ffffff;
+  --card-color: #f9f9f9;
+  --text-color: #222222;
+  --accent-color: #007bff;
+  --shadow: rgba(0, 0, 0, 0.1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-color: #121212;
+    --card-color: #1e1e1e;
+    --text-color: #eeeeee;
+    --accent-color: #66b2ff;
+    --shadow: rgba(255, 255, 255, 0.05);
+  }
+}
+
+/* 🌄 Background Desktop */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  background-image: url('desktop-wallpaper-pixel-art-bridge-night-artist.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+/* 🎮 Header transparan */
+header {
+  text-align: center;
+  padding: 20px;
+  background-color: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(6px);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  margin: 20px;
+}
+
+header h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 28px;
+  text-shadow: 2px 2px var(--accent-color);
+}
+
+/* 🔲 Navigasi pixel-style transparan */
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+  background-color: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(6px);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 14px;
+  padding: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+nav a {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 10px;
+  background-color: rgba(0, 0, 0, 0.1);
+  color: white;
+  padding: 10px 16px;
+  border-radius: 8px;
+  text-decoration: none;
+  border: 1px solid rgba(255,255,255,0.2);
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+nav a:hover {
+  background-color: rgba(255,255,255,0.15);
+  transform: translateY(-2px);
+  box-shadow: 0 0 10px var(--accent-color);
+}
+
+/* 📦 Container blur transparan */
+.container {
+  max-width: 600px;
+  margin: 20px auto;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  padding: 24px;
+  border-radius: 20px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+  transition: transform 0.3s ease-in-out;
+}
+
+.container:hover {
+  transform: scale(1.01);
+}
+
+/* 🏷️ Label */
+label {
+  display: block;
+  margin-top: 10px;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 12px;
+  color: var(--accent-color);
+}
+
+/* 📥 Input & tombol */
+input, select, button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 8px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  border: 2px solid rgba(255,255,255,0.2);
+  font-family: 'Roboto Mono', monospace;
+  background-color: rgba(255,255,255,0.05);
+  backdrop-filter: blur(4px);
+  color: white;
+}
+
+button {
+  background-color: var(--accent-color);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+/* 📊 Tabel */
+table {
+  width: 100%;
+  margin-top: 10px;
+  border-collapse: collapse;
+  background-color: var(--card-color);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+table th {
+  background-color: var(--accent-color);
+  color: white;
+  font-family: 'Orbitron', sans-serif;
+  padding: 10px;
+}
+
+table td {
+  padding: 8px;
+  border-bottom: 1px solid var(--accent-color);
+  font-family: 'Roboto Mono', monospace;
+}
+
+/* ⚔️ Slash pedang api */
+.slash-fire {
+  position: fixed;
+  top: 40%;
+  left: 50%;
+  transform: translateX(-50%) scale(1);
+  width: 300px;
+  height: 120px;
+  background: url('https://i.imgur.com/Jy3MIgE.png') center center no-repeat;
+  background-size: contain;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 9999;
+  animation: fireSlashAnim 1.2s ease-in-out forwards;
+}
+
+.slash-text {
+  position: absolute;
+  bottom: 10px;
+  color: #fff;
+  font-family: 'Press Start 2P', cursive;
+  background-color: rgba(0,0,0,0.75);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 10px;
+  box-shadow: 0 0 5px red;
+  animation: pulseText 1s ease-in-out infinite;
+}
+
+@keyframes fireSlashAnim {
+  0% { transform: translateX(-50%) scale(0.5) rotate(-45deg); opacity: 0; }
+  30% { transform: translateX(-50%) scale(1.2) rotate(0deg); opacity: 1; }
+  100% { transform: translateX(-50%) scale(0.8) rotate(0deg); opacity: 0; }
+}
+
+@keyframes pulseText {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+/* 🔔 Popup alarm */
+.alarm-popup {
+  position: fixed;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: rgba(0,0,0,0.8);
+  backdrop-filter: blur(6px);
+  border: 3px solid var(--accent-color);
+  border-radius: 14px;
+  padding: 20px;
+  color: white;
+  font-family: 'Press Start 2P', cursive;
+  z-index: 99999;
+  text-align: center;
+  box-shadow: 0 0 20px red;
+}
+
+.alarm-popup button {
+  margin-top: 10px;
+  font-family: 'Press Start 2P', cursive;
+  background-color: var(--accent-color);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+/* 📱 Responsif + background mobile */
+@media screen and (max-width: 600px) {
+  body {
+    background-image: url('Screenshot\ 2025-07-10\ 002225.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: scroll;
+  }
+
+  .container {
+    margin: 10px;
+    padding: 16px;
+  }
+
+  header h1 {
+    font-size: 24px;
+  }
+
+  nav a {
+    font-size: 8px;
+    padding: 6px 8px;
+  }
+}

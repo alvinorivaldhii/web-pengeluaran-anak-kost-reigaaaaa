@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Riwayat Transaksi</title>
+  <link rel="stylesheet" href="syle.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron&family=Press+Start+2P&family=Roboto+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <h1>📅 Riwayat Transaksi</h1>
+    <nav>
+      <a href="index.html">🏠 Beranda</a>
+      <a href="pemasukan.html">➕ Pemasukan</a>
+      <a href="pengeluaran.html">➖ Pengeluaran</a>
+      <a href="riwayat.html">📅 Riwayat</a>
+      <a href="alarm.html">⏰ Alarm</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h2>📆 Filter Harian</h2>
+    <label>Pilih Tanggal:
+      <input type="date" id="tanggalFilter" onchange="tampilkanRiwayat()">
+    </label>
+
+    <h3>➕ Pemasukan</h3>
+    <table>
+      <thead>
+        <tr><th>Jumlah</th><th>Keterangan</th></tr>
+      </thead>
+      <tbody id="tabelPemasukan"></tbody>
+    </table>
+
+    <h3>➖ Pengeluaran</h3>
+    <table>
+      <thead>
+        <tr><th>Jumlah</th><th>Keterangan</th></tr>
+      </thead>
+      <tbody id="tabelPengeluaran"></tbody>
+    </table>
+
+    <hr />
+    <h2>📆 Rekap Bulanan</h2>
+    <label>Pilih Bulan:
+      <input type="month" id="bulanRekap" onchange="tampilkanRekapBulanan()">
+    </label>
+
+    <h3>➕ Total Pemasukan</h3>
+    <p id="rekapMasuk" style="font-weight:bold;"></p>
+
+    <h3>➖ Total Pengeluaran</h3>
+    <p id="rekapKeluar" style="font-weight:bold;"></p>
+
+    <h3>💰 Selisih (Saldo)</h3>
+    <p id="rekapSelisih" style="font-weight:bold; font-size: 16px; color: var(--accent-color);"></p>
+  </div>
+
+  <script src="storage.js"></script>
+  <script>
+    window.onload = function () {
+      if (typeof jalankanCountdown === "function") {
+        jalankanCountdown();
+      }
+    };
+  </script>
+  <div id="alarmPopUp" class="alarm-popup" style="display:none;">
+    <p id="alarmMessage">🔔 Alarm Aktif!</p>
+    <button onclick="stopAlarm()">❌ Matikan Alarm</button>
+  </div>
+  
+  <audio id="alarmSound" preload="auto" loop></audio>
+  
+  <script src="alarm.js"></script>
+  <script>
+    window.onload = function () {
+      if (typeof jalankanCountdown === "function") {
+        jalankanCountdown();
+      }
+    };
+  </script>
+</body>
+</html>

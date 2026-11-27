@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Alarm Pixel</title>
+  <link rel="stylesheet" href="syle.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron&family=Press+Start+2P&family=Roboto+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <h1>⏰ Alarm Pixel</h1>
+    <nav>
+      <a href="index.html">🏠 Beranda</a>
+      <a href="pemasukan.html">➕ Pemasukan</a>
+      <a href="pengeluaran.html">➖ Pengeluaran</a>
+      <a href="riwayat.html">📅 Riwayat</a>
+      <a href="alarm.html">⏰ Alarm</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <label>Set Tanggal & Waktu Alarm:</label>
+    <input type="datetime-local" id="alarmDateTime">
+
+    <label>Keterangan Alarm:</label>
+    <input type="text" id="alarmNote" placeholder="Contoh: Cek status harian game">
+
+    <label>Pilih Nada Dering (.mp3):</label>
+    <input type="file" id="alarmAudioInput" accept="audio/mp3">
+
+    <button onclick="setAlarm()">🕹️ Atur Alarm</button>
+
+    <h3 style="font-family:'Press Start 2P'; margin-top:20px;">Countdown</h3>
+    <div id="countdown"></div>
+  </div>
+
+  <div id="alarmPopUp" class="alarm-popup" style="display:none;">
+    <p id="alarmMessage">🔔 Alarm Aktif!</p>
+    <button onclick="stopAlarm()">❌ Matikan Alarm</button>
+  </div>
+
+  <audio id="alarmSound" preload="auto" loop></audio>
+
+  <script src="alarm.js"></script>
+  <script>
+    window.onload = function () {
+      if (typeof jalankanCountdown === "function") {
+        jalankanCountdown();
+      }
+    };
+  </script>
+</body>
+</html>
